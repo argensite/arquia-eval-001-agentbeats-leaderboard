@@ -12,13 +12,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      ADAPTER_REVISION: 31ab5099b414b2d9a59a1a07fc63ec00f2abbbe9
-      IMAGE: ghcr.io/argensite/arquia-eval-agentbeats:0.1.0
+      ADAPTER_REVISION: e058503643970e515aacc78a154feb7541ae7beb
+      IMAGE: ghcr.io/argensite/arquia-eval-agentbeats:0.1.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: argensite/arquia-eval-001
-          ref: 31ab5099b414b2d9a59a1a07fc63ec00f2abbbe9
+          ref: e058503643970e515aacc78a154feb7541ae7beb
           persist-credentials: false
       - name: Build and verify the pinned assessment
         working-directory: integrations/agentbeats
