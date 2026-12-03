@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.1.0",
   "program": {
-    "image": "ghcr.io/argensite/arquia-eval-agentbeats@sha256:987f4f448a587031d5742462bbde05f6acf86a7c4fda902ba8061b25420654a3",
+    "image": "ghcr.io/argensite/arquia-eval-agentbeats@sha256:cdb3b52cb2121f9d8cd90e58b4ec01e88b8e8807ed9a8262266ac171d15d1a4d",
     "entrypoint": "python /app/server.py --host 0.0.0.0 --port 9009 --purple",
     "network": {
       "endpoints": [
