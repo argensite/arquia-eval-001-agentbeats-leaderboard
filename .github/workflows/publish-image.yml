@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$ADAPTER_REVISION"
           curl --fail --location --max-time 120 --output kit.zip "$(python3 -c 'from prepare import LOCK; print(LOCK["zip"])')"
-          docker build --network none --platform linux/amd64 --tag "$IMAGE" \
+          docker build --network none --platform linux/amd64 --provenance=false --sbom=false --tag "$IMAGE" \
             --label "org.opencontainers.image.source=https://github.com/argensite/arquia-eval-001-agentbeats-leaderboard" \
             --label "org.opencontainers.image.revision=$ADAPTER_REVISION" \
             --label "org.opencontainers.image.licenses=MIT" .
@@ -43,7 +43,7 @@ jobs:
             echo "The version tag already exists. Keep its published digest." >&2
             exit 1
           fi
-          docker push "$IMAGE" | tee "$RUNNER_TEMP/arquía-image-push.txt"
+          docker push --platform linux/amd64 "$IMAGE" | tee "$RUNNER_TEMP/arquía-image-push.txt"
           digest="$(awk '/digest: sha256:/ {print $3}' "$RUNNER_TEMP/arquía-image-push.txt" | tail -1)"
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           printf 'Verified container: `%s@%s`\n' "${IMAGE%:*}" "$digest" >> "$GITHUB_STEP_SUMMARY"
