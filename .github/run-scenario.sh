@@ -23,7 +23,9 @@ cleanup() {
   if [[ "$status" -ne 0 && -f "$work/compose/compose.yaml" ]]; then
     "${compose[@]}" ps || true
     if [[ "$ASSESSMENT_MODE" == internal-rehearsal ]]; then
-      "${compose[@]}" logs --tail 35 || true
+      "${compose[@]}" logs --tail 100 |
+        grep -E 'Rejected assessment|Starting assessment|Assessment (failed|finished)|Timeout: agents not ready' |
+        cut -c1-500 || true
     fi
     cat "$work/proxy.log" 2>/dev/null || true
   fi

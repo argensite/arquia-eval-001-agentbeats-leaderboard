@@ -8,7 +8,7 @@ El evaluador está disponible por digest. Durante la preparación, la ficha de A
 
 The evaluator is available by digest. The AgentBeats listing and its IDs are pending during setup. The external results table starts empty.
 
-[Guía en castellano](https://github.com/argensite/arquia-eval-001/blob/e058503643970e515aacc78a154feb7541ae7beb/integrations/agentbeats/README.md) · [English guide](https://github.com/argensite/arquia-eval-001/blob/e058503643970e515aacc78a154feb7541ae7beb/integrations/agentbeats/README.en.md)
+[Guía en castellano](https://github.com/argensite/arquia-eval-001/blob/034cbfd08d8d5fff2edea78f9b8403ad45fa3cd8/integrations/agentbeats/README.md) · [English guide](https://github.com/argensite/arquia-eval-001/blob/034cbfd08d8d5fff2edea78f9b8403ad45fa3cd8/integrations/agentbeats/README.en.md)
 
 ## Ejecutar y presentar · Run and submit
 
