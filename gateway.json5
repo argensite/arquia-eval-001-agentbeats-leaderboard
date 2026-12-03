@@ -1,0 +1,62 @@
+{
+  "manifest_version": "0.1.0",
+  "program": {
+    "image": "ghcr.io/rdi-foundation/agentbeats-gateway@sha256:3f9976889c598092dc4273312ec431cbc48bbe064ff65b5613425f4990bc1d4c",
+    "entrypoint": "uv run python src/main.py --proxy-port 8080 --results-port 8081",
+    "env": {
+      "SERVICE_URLS": "${slots}",
+      "PARTICIPANT_ROLES": "${config.participant_roles}",
+      "ASSESSMENT_CONFIG": "${config.assessment_config}"
+    },
+    "network": {
+      "endpoints": [
+        {
+          "name": "proxy",
+          "port": 8080
+        },
+        {
+          "name": "results",
+          "port": 8081
+        }
+      ]
+    }
+  },
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "participant_roles": {
+        "type": "object"
+      },
+      "assessment_config": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "participant_roles",
+      "assessment_config"
+    ],
+    "additionalProperties": false
+  },
+  "slots": {
+    "green": {
+      "kind": "a2a"
+    },
+    "purple1": {
+      "kind": "a2a"
+    }
+  },
+  "provides": {
+    "proxy": {
+      "kind": "a2a",
+      "endpoint": "proxy"
+    },
+    "results": {
+      "kind": "http",
+      "endpoint": "results"
+    }
+  },
+  "exports": {
+    "proxy": "proxy",
+    "results": "results"
+  }
+}

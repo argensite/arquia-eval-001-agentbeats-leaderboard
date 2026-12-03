@@ -1,0 +1,35 @@
+name: Run Scenario
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [internal-rehearsal, external]
+        default: internal-rehearsal
+        description: Run the project rehearsal or assess your configured candidate
+      retain_submission:
+        type: boolean
+        default: false
+        description: Save external submission files for manual review and publication
+permissions:
+  contents: read
+jobs:
+  amber:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      AMBER_IMAGE: ghcr.io/rdi-foundation/amber-cli@sha256:dcd5069949b372cb8c1b99a6e9d1efa0040293ff4f3443ddfb2a1069d547944b
+      ASSESSMENT_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run the pinned Amber scenario
+        run: bash .github/run-scenario.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ inputs.mode == 'external' && inputs.retain_submission }}
+        with:
+          name: reviewed-external-submission-files
+          path: ${{ runner.temp }}/agentbeats-evidence/
+          if-no-files-found: error
+          retention-days: 7

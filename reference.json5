@@ -1,0 +1,24 @@
+{
+  "manifest_version": "0.1.0",
+  "program": {
+    "image": "ghcr.io/argensite/arquia-eval-agentbeats@sha256:987f4f448a587031d5742462bbde05f6acf86a7c4fda902ba8061b25420654a3",
+    "entrypoint": "python /app/server.py --host 0.0.0.0 --port 9009 --purple",
+    "network": {
+      "endpoints": [
+        {
+          "name": "endpoint",
+          "port": 9009
+        }
+      ]
+    }
+  },
+  "provides": {
+    "a2a": {
+      "kind": "a2a",
+      "endpoint": "endpoint"
+    }
+  },
+  "exports": {
+    "a2a": "a2a"
+  }
+}
