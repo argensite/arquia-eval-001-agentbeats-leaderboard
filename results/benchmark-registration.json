@@ -1,0 +1,12 @@
+{
+  "status": "registration",
+  "participants": {
+    "green": "01a25686-8be0-7ad3-9d8b-f07f98f73aea",
+    "candidate": null
+  },
+  "results": [
+    {
+      "schema": "arquia.agentbeats.registration/1"
+    }
+  ]
+}
