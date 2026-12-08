@@ -1,8 +1,3 @@
-WITH evidence AS (
-  SELECT results.participants.candidate AS id, to_json(entry.result) AS receipt
-  FROM results
-  CROSS JOIN UNNEST(results.results) AS entry(result)
-)
 SELECT id,
        receipt->>'suite' AS "Suite",
        receipt->>'suite_sha256' AS "Suite SHA-256",
@@ -18,7 +13,11 @@ SELECT id,
        TRY_CAST(receipt->>'$.kit_report.total' AS INTEGER) AS "Cases",
        receipt->>'kit_report_sha256' AS "Kit report SHA-256",
        receipt->>'task_id' AS "Evidence ID"
-FROM evidence
+FROM (
+  SELECT results.participants.candidate AS id, to_json(entry.result) AS receipt
+  FROM results
+  CROSS JOIN UNNEST(results.results) AS entry(result)
+) AS evidence
 WHERE id IS NOT NULL
   AND (receipt->>'schema') = 'arquia.agentbeats/1'
   AND (receipt->>'origin') = 'external-declared'
